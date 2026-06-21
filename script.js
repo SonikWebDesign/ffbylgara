@@ -70,3 +70,73 @@ function folkSubmit(e){
   document.getElementById('folk-success').classList.add('show');
   return false;
 }
+/* ---- scroll reveal / motion ---- */
+(function(){
+  function addCls(sel,cls,stagger){
+    document.querySelectorAll(sel).forEach(function(el,i){
+      el.classList.add('reveal'); if(cls) el.classList.add(cls);
+      if(stagger) el.style.transitionDelay=((i%6)*0.09)+'s';
+    });
+  }
+  addCls('.folk-hero-content','reveal-up');
+  addCls('.folk-head','reveal-up');
+  addCls('.folk-stat','reveal-up',true);
+  addCls('.folk-about > div','reveal-left');
+  addCls('.folk-about img','reveal-right');
+  addCls('.folk-gitem','reveal-up',true);
+  addCls('.folk-gloria','reveal-zoom');
+  addCls('.folk-cal','reveal-up',true);
+  addCls('.folk-form-side','reveal-left');
+  addCls('.folk-form','reveal-right');
+  var all=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){ all.forEach(function(e){e.classList.add('in');}); return; }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting) en.target.classList.add('in');
+      else en.target.classList.remove('in');
+    });
+  },{threshold:0.12, rootMargin:'0px 0px -8% 0px'});
+  all.forEach(function(el){ io.observe(el); });
+})();
+/* ---- Услуги: тъпанът бие и картите излизат една по една ---- */
+(function(){
+  var sec=document.getElementById('services');
+  if(!sec) return;
+  var cards=sec.querySelectorAll('.folk-card');
+  var drum=sec.querySelector('.folk-srv-drum');
+  cards.forEach(function(c){ c.classList.add('reveal','reveal-zoom'); });
+  var timers=[];
+  function beat(){ if(drum){ drum.classList.remove('beat'); void drum.offsetWidth; drum.classList.add('beat'); } }
+  function play(){
+    var step=640;
+    cards.forEach(function(c,i){
+      var t0=200 + i*step;
+      timers.push(setTimeout(beat, t0));
+      timers.push(setTimeout(function(){ c.classList.add('in'); }, t0+220));
+    });
+  }
+  function reset(){ timers.forEach(clearTimeout); timers=[]; cards.forEach(function(c){ c.classList.remove('in'); }); }
+  if(!('IntersectionObserver' in window)){ cards.forEach(function(c){ c.classList.add('in'); }); return; }
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ reset(); play(); } else { reset(); } });
+  },{threshold:0.28});
+  io.observe(sec);
+})();
+/* ---- 3D tilt (само за устройства с мишка) ---- */
+(function(){
+  if(window.matchMedia && window.matchMedia('(hover:none)').matches) return;
+  function tilt(el){
+    el.addEventListener('mousemove',function(e){
+      var r=el.getBoundingClientRect();
+      var x=(e.clientX-r.left)/r.width-0.5;
+      var y=(e.clientY-r.top)/r.height-0.5;
+      el.style.transition='transform .08s linear';
+      el.style.transform='perspective(800px) rotateX('+(-y*9)+'deg) rotateY('+(x*11)+'deg) translateY(-6px)';
+    });
+    el.addEventListener('mouseleave',function(){
+      el.style.transition='transform .5s cubic-bezier(.22,.61,.36,1)';
+      el.style.transform='';
+    });
+  }
+  document.querySelectorAll('.folk-card,.folk-gitem').forEach(tilt);
+})();
