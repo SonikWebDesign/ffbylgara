@@ -1,3 +1,4 @@
+/* Bulgara v20260622084637 */
 /*
  * _base.css — Global design tokens, element defaults, page shell, and tiny utilities.
  * ALWAYS included in every page.
@@ -841,3 +842,67 @@ img{border-radius:0;}
 
 /* ===== Подзаглавен ред в хероя ===== */
 .folk-hero-sub{font-size:clamp(.9rem,1.5vw,1.04rem);opacity:.85;max-width:600px;margin:.55rem auto .2rem;font-style:italic;line-height:1.55;}
+
+/* ===== ПРОМЕНИ: герой, бутони, галерия, услуги-ротатор ===== */
+/* Герой: по-малко зум, пулсиращо, текст долу, лицата видими */
+.folk-hero{align-items:flex-end;min-height:90vh;}
+.folk-hero-bg{background-position:center 30%;transform:scale(1);animation:heroPulse 4.5s ease-in-out infinite;}
+@keyframes heroPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.06);}}
+.folk-hero-overlay{background:linear-gradient(to top,rgba(0,45,31,.92) 0%,rgba(0,45,31,.55) 26%,rgba(0,45,31,.16) 56%,rgba(0,45,31,0) 100%);}
+.folk-hero-content{padding-bottom:78px;}
+/* Бутони прозрачни — да се вижда снимката */
+.folk-hero-btns .folk-btn{background:rgba(255,255,255,.10);color:#fff;border:1.6px solid rgba(255,255,255,.78);backdrop-filter:blur(4px);}
+.folk-hero-btns .folk-btn-primary{background:rgba(214,38,18,.34);}
+.folk-hero-btns .folk-btn-primary:hover{background:rgba(214,38,18,.62);transform:translateY(-2px);}
+.folk-hero-btns .folk-btn-ghost:hover{background:rgba(255,255,255,.26);color:#fff;}
+/* Галерия: по две една до друга */
+.folk-grid{columns:2;}
+@media(max-width:560px){.folk-grid{columns:1;}}
+/* Услуги ротатор: голям тъпан → услуга */
+.folk-srv-stage{position:relative;min-height:360px;display:flex;align-items:center;justify-content:center;max-width:640px;margin:0 auto;}
+.folk-srv-drum-big{font-size:130px;line-height:1;opacity:0;transform:scale(.6);transition:opacity .3s ease,transform .3s ease;filter:drop-shadow(0 22px 26px rgba(0,0,0,.28));will-change:transform,opacity;}
+.folk-srv-drum-big.show{opacity:1;animation:folkBigBeat 1s ease-in-out;}
+@keyframes folkBigBeat{0%{transform:scale(.65);}22%{transform:scale(1.16);}44%{transform:scale(.94);}66%{transform:scale(1.1);}100%{transform:scale(1);}}
+.folk-srv-slides{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;}
+.folk-srv-slide{position:absolute;width:100%;max-width:560px;text-align:center;opacity:0;transform:translateY(46px) scale(.9);transition:opacity .5s,transform .5s;pointer-events:none;padding:36px 30px;}
+.folk-srv-slide.active{opacity:1;transform:none;pointer-events:auto;}
+.folk-srv-slide .ico{font-size:56px;}
+.folk-srv-slide h3{font-size:27px;margin:14px 0 10px;}
+.folk-srv-slide p{font-size:16.5px;max-width:470px;margin:0 auto;color:#5a655e;}
+@media(max-width:560px){.folk-srv-stage{min-height:430px;}.folk-srv-drum-big{font-size:104px;}}
+@media(prefers-reduced-motion:reduce){.folk-hero-bg{animation:none;}.folk-srv-drum-big.show{animation:none;}}
+
+/* ===== ПРОМЕНИ v2: текст ИЗВЪН снимката + услуги една под друга ===== */
+/* Герой: само пулсираща снимка, без текст върху нея */
+.folk-hero{min-height:72vh;align-items:flex-end;}
+.folk-hero-overlay{background:linear-gradient(to top,rgba(0,45,31,.32) 0%,rgba(0,45,31,.05) 28%,rgba(0,0,0,0) 58%);}
+/* Текстова секция под снимката */
+.folk-hero-text{max-width:840px;margin:0 auto;text-align:center;padding:46px 24px 66px;}
+.folk-hero-text .folk-eyebrow{color:var(--red);}
+.folk-hero-text h1{font-family:'Georgia',serif;font-size:clamp(40px,6vw,74px);line-height:1.02;letter-spacing:-.02em;margin:10px 0 0;color:var(--ink);text-shadow:none;}
+.folk-hero-text p{font-size:clamp(17px,2.1vw,21px);max-width:680px;margin:16px auto 0;color:#46514b;}
+.folk-hero-text .folk-hero-sub{color:#5a655e;margin-top:.55rem;}
+.folk-hero-text .folk-hero-btns{justify-content:center;margin-top:46px;}
+.folk-hero-text .folk-btn-primary{background:var(--red);color:#fff;border:none;backdrop-filter:none;}
+.folk-hero-text .folk-btn-primary:hover{background:var(--red-dark);transform:translateY(-2px);}
+.folk-hero-text .folk-btn-ghost{background:#fff;color:var(--green-dark);border:1.6px solid var(--green);backdrop-filter:none;}
+.folk-hero-text .folk-btn-ghost:hover{background:var(--green);color:#fff;}
+/* Услуги: една под друга, тъпанът бие преди всяка */
+.folk-srv-list{max-width:600px;margin:0 auto;display:flex;flex-direction:column;gap:18px;}
+.folk-srv-drum-big{align-self:center;opacity:1;transform:scale(1);font-size:84px;margin-bottom:6px;}
+.folk-srv-item{opacity:0;transform:translateY(42px) scale(.96);transition:opacity .55s,transform .55s;}
+.folk-srv-item.in{opacity:1;transform:none;}
+.folk-srv-item .ico{font-size:40px;}
+.folk-srv-item h3{font-size:21px;margin:12px 0 8px;}
+.folk-srv-item p{color:#5a655e;font-size:15.5px;margin:0;}
+
+/* ===== ПРОМЕНИ v3: всяка услуга започва като СВОЙ тъпан, който се заменя от услугата ===== */
+.folk-srv-drum-big{display:none !important;}
+.folk-srv-item{opacity:1 !important;transform:none !important;display:grid;}
+.folk-srv-item > *{grid-area:1 / 1;}
+.folk-srv-beat{display:flex;align-items:center;justify-content:center;font-size:74px;line-height:1;opacity:0;transition:opacity .3s ease;filter:drop-shadow(0 10px 18px rgba(177,28,13,.28));}
+.folk-srv-card{opacity:0;transform:translateY(22px) scale(.95);transition:opacity .55s ease,transform .55s cubic-bezier(.34,1.56,.64,1);}
+.folk-srv-item.beating .folk-srv-beat{opacity:1;animation:folkBigBeat 1s ease-in-out;}
+.folk-srv-item.done .folk-srv-beat{opacity:0;}
+.folk-srv-item.done .folk-srv-card{opacity:1;transform:none;}
+

@@ -1,3 +1,4 @@
+/* Bulgara v20260622084637 */
 /* ---- gallery filter ---- */
 document.querySelectorAll('.folk-filter').forEach(function(b){
   b.addEventListener('click',function(){
@@ -98,28 +99,26 @@ function folkSubmit(e){
   },{threshold:0.12, rootMargin:'0px 0px -8% 0px'});
   all.forEach(function(el){ io.observe(el); });
 })();
-/* ---- Услуги: тъпанът бие и картите излизат една по една ---- */
+/* ---- Услуги: голям тъпан (1с) → услуга, и така за всяка ---- */
 (function(){
   var sec=document.getElementById('services');
   if(!sec) return;
-  var cards=sec.querySelectorAll('.folk-card');
-  var drum=sec.querySelector('.folk-srv-drum');
-  cards.forEach(function(c){ c.classList.add('reveal','reveal-zoom'); });
-  var timers=[];
-  function beat(){ if(drum){ drum.classList.remove('beat'); void drum.offsetWidth; drum.classList.add('beat'); } }
+  var items=[].slice.call(sec.querySelectorAll('.folk-srv-item'));
+  if(!items.length) return;
+  var running=false, t=[];
+  function clear(){ t.forEach(clearTimeout); t=[]; }
   function play(){
-    var step=640;
-    cards.forEach(function(c,i){
-      var t0=200 + i*step;
-      timers.push(setTimeout(beat, t0));
-      timers.push(setTimeout(function(){ c.classList.add('in'); }, t0+220));
+    var step=1350;
+    items.forEach(function(it,i){
+      t.push(setTimeout(function(){ it.classList.remove('done'); it.classList.add('beating'); }, i*step));
+      t.push(setTimeout(function(){ it.classList.remove('beating'); it.classList.add('done'); }, i*step+1000));
     });
   }
-  function reset(){ timers.forEach(clearTimeout); timers=[]; cards.forEach(function(c){ c.classList.remove('in'); }); }
-  if(!('IntersectionObserver' in window)){ cards.forEach(function(c){ c.classList.add('in'); }); return; }
-  var io=new IntersectionObserver(function(es){
-    es.forEach(function(e){ if(e.isIntersecting){ reset(); play(); } else { reset(); } });
-  },{threshold:0.28});
+  function reset(){ clear(); items.forEach(function(it){ it.classList.remove('beating'); it.classList.remove('done'); }); }
+  function start(){ if(running) return; running=true; reset(); play(); }
+  function stop(){ running=false; reset(); }
+  if(!('IntersectionObserver' in window)){ items.forEach(function(it){ it.classList.add('done'); }); return; }
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) start(); else stop(); }); },{threshold:0.2});
   io.observe(sec);
 })();
 /* ---- 3D tilt (само за устройства с мишка) ---- */
@@ -138,5 +137,5 @@ function folkSubmit(e){
       el.style.transform='';
     });
   }
-  document.querySelectorAll('.folk-card,.folk-gitem').forEach(tilt);
+  document.querySelectorAll('.folk-gitem').forEach(tilt);
 })();
