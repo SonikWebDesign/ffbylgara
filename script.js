@@ -1,4 +1,4 @@
-/* Bulgara v20260622084637 */
+/* Bulgara v20260622143943 */
 /* ---- gallery filter ---- */
 document.querySelectorAll('.folk-filter').forEach(function(b){
   b.addEventListener('click',function(){
